@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة البصمة الرقمية للأوائل والمتفوقين</title>
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --primary: #0F4C5C;
+            --primary-dark: #09333E;
+            --gold: #C59B27;
+            --emerald: #0F766E;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --success-bg: #ECFDF5;
+            --success-text: #065F46;
+            --error-bg: #FEF2F2;
+            --error-text: #991B1B;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-box {
+            text-align: center;
+            background: var(--bg-card);
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(15, 76, 92, 0.06);
+        }
+
+        .header-logo {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .header-banner {
+            width: 100%;
+            max-height: 230px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+
+        .top-title {
+            margin: 14px 0 6px;
+            color: var(--primary);
+            font-size: 1.75rem;
+        }
+
+        .top-subtitle {
+            margin: 0 0 14px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .music-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #F1F5F9;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid #CBD5E1;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-music {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-music:hover {
+            background: var(--primary-dark);
+        }
+
+        .gold-line {
+            border: 0;
+            height: 3px;
+            background: linear-gradient(to left, transparent, var(--gold), transparent);
+            margin: 22px 0;
+        }
+
+        .section-box {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .section-one {
+            background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 22%);
+            border-color: #BAE6FD;
+            border-top: 5px solid #0F4C5C;
+        }
+
+        .section-one .section-title {
+            color: #0F4C5C;
+            border-bottom-color: #E0F2FE;
+        }
+
+        .section-two {
+            background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 22%);
+            border-color: #FDE68A;
+            border-top: 5px solid #C59B27;
+        }
+
+        .section-two .section-title {
+            color: #92400E;
+            border-bottom-color: #FEF3C7;
+        }
+
+        .section-two .toolbar-bar {
+            border-bottom-color: #FEF3C7;
+        }
+
+        .section-three {
+            background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 22%);
+            border-color: #A7F3D0;
+            border-top: 5px solid #0F766E;
+        }
+
+        .section-three .section-title {
+            color: #0F766E;
+            border-bottom-color: #D1FAE5;
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #F1F5F9;
+            color: var(--primary);
+            font-size: 1.22rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field-row {
+            margin-bottom: 14px;
+        }
+
+        .field-row label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .field-row input,
+        .field-row select,
+        .toolbar-controls select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        .field-row input:focus,
+        .field-row select:focus,
+        .toolbar-controls select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-sub {
+            padding: 8px 14px;
+            background: #F1F5F9;
+            color: var(--text-main);
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-sub:hover {
+            background: #E2E8F0;
+        }
+
+        .btn-del {
+            padding: 4px 10px;
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-del:hover {
+            background: #FECACA;
+        }
+
+        .status-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .status-success {
+            display: block;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #A7F3D0;
+        }
+
+        .status-error {
+            display: block;
+            background: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid #FECACA;
+        }
+
+        .toolbar-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar-controls select {
+            width: auto;
+            min-width: 165px;
+        }
+
+        .full-subject-card {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            background: #FFFFFF;
+            margin-bottom: 16px;
+        }
+
+        .section-two .full-subject-card {
+            border-color: #FDE68A;
+            border-right: 4px solid #C59B27;
+        }
+
+        .section-three .full-subject-card {
+            border-color: #A7F3D0;
+            border-right: 4px solid #0F766E;
+        }
+
+        .full-subject-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .subj-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .subj-head h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .section-two .subj-head h3 {
+            color: #92400E;
+        }
+
+        .section-three .subj-head h3 {
+            color: #0F766E;
+        }
+
+        .pill {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .pill.full {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .student-ol {
+            margin: 0;
+            padding-right: 22px;
+        }
+
+        .student-ol li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .student-ol li:last-child {
+            border-bottom: none;
+        }
+
+        .student-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .empty-text {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin: 6px 0;
+        }
+
+        @media (max-width: 820px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .music-bar,
+            #entrySection,
+            .btn-sub,
+            .btn-del,
+            #filterSubject,
+            #viewClassSelect {
+                display: none !important;
+            }
+            .section-box {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الترويسة والموسيقى -->
+        <div class="header-box">
+            <img src="1.png" alt="شعار المبادرة" class="header-logo" onerror="this.style.display='none'">
+            <img src="2.png" alt="بنر المبادرة" class="header-banner" onerror="this.style.display='none'">
+            <p class="top-subtitle">أدخل اسم المعلم والمادة والصف والخمسة طلبة المتفوقين لكل مادة ولكل صف، وسيتم فرز الخمسة تلقائياً.</p>
+            <div class="music-bar">
+                <span>موسيقى المبادرة:</span>
+                <button type="button" id="musicToggleBtn" class="btn-music">تشغيل الموسيقى</button>
+            </div>
+        </div>
+
+        <hr class="gold-line">
+
+        <!-- القسم الأول -->
+        <div id="entrySection" class="section-box section-one">
+            <h2 class="section-title">ادخال البيانات</h2>
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div class="field-row">
+                        <label for="teacherName">اسم المعلم / المعلمة</label>
+                        <input type="text" id="teacherName" placeholder="مثال: أ. نعيمة الحاتمي" required>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="classSelect">الصف الدراسي</label>
+                        <select id="classSelect" required>
+                            <option value="الصف الأول">الصف الأول</option>
+                            <option value="الصف الثاني">الصف الثاني</option>
+                            <option value="الصف الثالث">الصف الثالث</option>
+                            <option value="الصف الرابع">الصف الرابع</option>
+                            <option value="الصف الخامس">الصف الخامس</option>
+                            <option value="الصف السادس">الصف السادس</option>
+                            <option value="الصف السابع">الصف السابع</option>
+                            <option value="الصف الثامن">الصف الثامن</option>
+                            <option value="الصف التاسع">الصف التاسع</option>
+                            <option value="الصف العاشر">الصف العاشر</option>
+                            <option value="الصف الحادي عشر">الصف الحادي عشر</option>
+                            <option value="الصف الثاني عشر">الصف الثاني عشر</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="subjectSelect">المادة الدراسية</label>
+                        <select id="subjectSelect" required></select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="studentName">اسم الطالب / الطالبة المتفوق (من 5)</label>
+                        <input type="text" id="studentName" placeholder="مثال: سالم سعيد الحاتمي" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-main">إضافة وفرز الطالب المتفوق (من 5)</button>
+                <div id="statusMsg" class="status-box" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+
+        <!-- القسم الثاني -->
+        <div class="section-box section-two">
+            <div class="toolbar-bar">
+                <h2 class="section-title" style="border: none; margin: 0; padding: 0;">كشف للطلبة المتفوقين في كل مادة</h2>
+                <div class="toolbar-controls">
+                    <select id="viewClassSelect" aria-label="اختر الصف">
+                        <option value="الصف الأول">الصف الأول</option>
+                        <option value="الصف الثاني">الصف الثاني</option>
+                        <option value="الصف الثالث">الصف الثالث</option>
+                        <option value="الصف الرابع">الصف الرابع</option>
+                        <option value="الصف الخامس">الصف الخامس</option>
+                        <option value="الصف السادس">الصف السادس</option>
+                        <option value="الصف السابع">الصف السابع</option>
+                        <option value="الصف الثامن">الصف الثامن</option>
+                        <option value="الصف التاسع">الصف التاسع</option>
+                        <option value="الصف العاشر">الصف العاشر</option>
+                        <option value="الصف الحادي عشر">الصف الحادي عشر</option>
+                        <option value="الصف الثاني عشر">الصف الثاني عشر</option>
+                    </select>
+                    <select id="filterSubject" aria-label="اختر المادة"></select>
+                    <button type="button" class="btn-sub" onclick="window.print()">طباعة الكشوف</button>
+                    <button type="button" class="btn-sub" id="resetClassBtn">مسح بيانات الصف</button>
+                </div>
+            </div>
+            <div id="subjectsFullList"></div>
+        </div>
+
+        <!-- القسم الثالث -->
+        <div class="section-box section-three">
+            <h2 class="section-title">ملخص الطلبة المتفوقين</h2>
+            <div id="classTopFiveSummary"></div>
+        </div>
+    </div>
+
+    <script>
+        const MAX_PER_SUBJECT = 5;
+        const STORAGE_KEY = "digital_footprint_clean_v5";
+        const CLEAR_SECRET_CODE = "93729372";
+
+        const classesList = [
+            "الصف الأول", "الصف الثاني", "الصف الثالث", "الصف الرابع", "الصف الخامس",
+            "الصف السادس", "الصف السابع", "الصف الثامن", "الصف التاسع", "الصف العاشر",
+            "الصف الحادي عشر", "الصف الثاني عشر"
+        ];
+
+        const seniorHighClasses = new Set([
+            "الصف التاسع",
+            "الصف العاشر",
+            "الصف الحادي عشر",
+            "الصف الثاني عشر"
+        ]);
+
+        const commonSubjects = [
+            "التربية الإسلامية",
+            "الرياضيات",
+            "اللغة العربية",
+            "تقنية المعلومات",
+            "الفنون البصرية",
+            "الفنون الموسيقية",
+            "الرياضة",
+            "اللغة الإنجليزية"
+        ];
+
+        const upperGradesScienceSubjects = [
+            "الأحياء",
+            "الكيمياء",
+            "الفيزياء"
+        ];
+
+        function getSubjectsForClass(className) {
+            if (seniorHighClasses.has(className)) {
+                return [...commonSubjects, ...upperGradesScienceSubjects];
+            }
+            return ["التربية الإسلامية", "الرياضيات", "اللغة العربية", "العلوم", ...commonSubjects.slice(3)];
+        }
+
+        let records = loadRecords();
+
+        const form = document.getElementById("studentForm");
+        const teacherNameInput = document.getElementById("teacherName");
+        const subjectSelect = document.getElementById("subjectSelect");
+        const classSelect = document.getElementById("classSelect");
+        const studentNameInput = document.getElementById("studentName");
+        const statusMsg = document.getElementById("statusMsg");
+        const viewClassSelect = document.getElementById("viewClassSelect");
+        const filterSubject = document.getElementById("filterSubject");
+        const subjectsFullList = document.getElementById("subjectsFullList");
+        const classTopFiveSummary = document.getElementById("classTopFiveSummary");
+        const resetClassBtn = document.getElementById("resetClassBtn");
+        const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+        let audioCtx = null;
+        let musicInterval = null;
+        let isMusicPlaying = false;
+
+        function playSoftNote(freq, duration = 1.1) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+        }
+
+        function startAmbientMusic() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+
+            const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+            let step = 0;
+
+            playSoftNote(notes[step % notes.length], 1.2);
+            step++;
+
+            musicInterval = setInterval(() => {
+                playSoftNote(notes[step % notes.length], 1.2);
+                step++;
+            }, 950);
+
+            isMusicPlaying = true;
+            musicToggleBtn.textContent = "إيقاف الموسيقى";
+        }
+
+        function stopAmbientMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+            isMusicPlaying = false;
+            musicToggleBtn.textContent = "تشغيل الموسيقى";
+        }
+
+        musicToggleBtn.addEventListener("click", () => {
+            if (isMusicPlaying) {
+                stopAmbientMusic();
+            } else {
+                startAmbientMusic();
+            }
+        });
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function populateEntrySubjects(className, preferredSubject = "") {
+            const subjects = getSubjectsForClass(className);
+            subjectSelect.innerHTML = "";
+            subjects.forEach((subj) => {
+                const opt = document.createElement("option");
+                opt.value = subj;
+                opt.textContent = subj;
+                subjectSelect.appendChild(opt);
+            });
+            if (preferredSubject && subjects.includes(preferredSubject)) {
+                subjectSelect.value = preferredSubject;
+            }
+        }
+
+        function populateFilterSubjects(className, preferredFilter = "ALL") {
+            const subjects = getSubjectsForClass(className);
+            filterSubject.innerHTML = '<option value="ALL">جميع المواد</option>';
+            subjects.forEach((subj) => {
+                const opt = document.createElement("option");
+                opt.value = subj;
+                opt.textContent = subj;
+                filterSubject.appendChild(opt);
+            });
+            if (preferredFilter === "ALL" || subjects.includes(preferredFilter)) {
+                filterSubject.value = preferredFilter;
+            } else {
+                filterSubject.value = "ALL";
+            }
+        }
+
+        function loadRecords() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveRecords() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function getSubjectData(className, subject) {
+            if (!records[className]) {
+                records[className] = {};
+            }
+            if (!records[className][subject] || typeof records[className][subject] !== "object") {
+                records[className][subject] = { teacher: "", students: [] };
+            }
+            if (!Array.isArray(records[className][subject].students)) {
+                records[className][subject].students = [];
+            }
+            return records[className][subject];
+        }
+
+        function getTopFiveList(list) {
+            return [...list].slice(0, MAX_PER_SUBJECT);
+        }
+
+        function setStatus(text, type = "") {
+            statusMsg.textContent = text;
+            statusMsg.className = "status-box " + (type ? `status-${type}` : "");
+        }
+
+        classSelect.addEventListener("change", () => {
+            populateEntrySubjects(classSelect.value, subjectSelect.value);
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const teacherName = teacherNameInput.value.trim();
+            const className = classSelect.value;
+            const availableSubjects = getSubjectsForClass(className);
+            const subject = availableSubjects.includes(subjectSelect.value)
+                ? subjectSelect.value
+                : availableSubjects[0];
+            const studentName = studentNameInput.value.trim();
+
+            if (!teacherName) {
+                setStatus("يرجى إدخال اسم المعلم.", "error");
+                return;
+            }
+            if (!studentName) {
+                setStatus("يرجى إدخال اسم الطالب المتفوق.", "error");
+                return;
+            }
+
+            const subjectData = getSubjectData(className, subject);
+            subjectData.teacher = teacherName;
+
+            if (subjectData.students.length >= MAX_PER_SUBJECT) {
+                setStatus(`اكتمل العدد (${MAX_PER_SUBJECT} من ${MAX_PER_SUBJECT}) للمعلم ${teacherName} في مادة ${subject} (${className}).`, "error");
+                return;
+            }
+
+            const duplicate = subjectData.students.some(
+                (item) => item.name.trim().toLowerCase() === studentName.toLowerCase()
+            );
+            if (duplicate) {
+                setStatus(`الاسم "${studentName}" مضاف مسبقاً في مادة ${subject} لـ ${className}.`, "error");
+                return;
+            }
+
+            subjectData.students.push({
+                id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+                name: studentName
+            });
+
+            subjectData.students = getTopFiveList(subjectData.students);
+            saveRecords();
+
+            viewClassSelect.value = className;
+            populateFilterSubjects(className, filterSubject.value);
+            renderAll();
+
+            studentNameInput.value = "";
+            setStatus(`تمت إضافة "${studentName}" ضمن الخمسة في مادة ${subject} (${className}).`, "success");
+        });
+
+        function removeStudent(className, subject, id) {
+            const subjectData = getSubjectData(className, subject);
+            subjectData.students = getTopFiveList(subjectData.students.filter((item) => item.id !== id));
+            saveRecords();
+            renderAll();
+            setStatus(`تم حذف الطالب وتحديث قائمة ${subject} لـ ${className}.`, "success");
+        }
+
+        function renderFullSubjects() {
+            const activeClass = viewClassSelect.value;
+            const classSubjects = getSubjectsForClass(activeClass);
+            const selectedSubject = filterSubject.value;
+            const subjectsToShow =
+                selectedSubject === "ALL" || !classSubjects.includes(selectedSubject)
+                    ? classSubjects
+                    : [selectedSubject];
+
+            subjectsFullList.innerHTML = "";
+
+            subjectsToShow.forEach((subject) => {
+                const subjectData = getSubjectData(activeClass, subject);
+                const studentsList = getTopFiveList(subjectData.students);
+                const teacherLabel = subjectData.teacher ? escapeHtml(subjectData.teacher) : "لم يُدخل بعد";
+
+                const card = document.createElement("div");
+                card.className = "full-subject-card";
+
+                let listHtml = "";
+                if (studentsList.length === 0) {
+                    listHtml = '<p class="empty-text">لم يتم إدخال الطلاب الخمسة المتفوقين لهذه المادة بعد.</p>';
+                } else {
+                    const items = studentsList
+                        .map((st, idx) => {
+                            return `
+                                <li>
+                                    <div>
+                                        <strong>#${idx + 1} - ${escapeHtml(st.name)}</strong>
+                                    </div>
+                                    <button type="button" class="btn-del" onclick="removeStudent('${activeClass.replace(/'/g, "\\'")}', '${subject.replace(/'/g, "\\'")}', '${st.id}')">حذف</button>
+                                </li>
+                            `;
+                        })
+                        .join("");
+                    listHtml = `<ol class="student-ol">${items}</ol>`;
+                }
+
+                card.innerHTML = `
+                    <div class="subj-head">
+                        <div>
+                            <h3>المادة: ${escapeHtml(subject)} — ${escapeHtml(activeClass)}</h3>
+                            <div class="student-sub">المعلم: <strong>${teacherLabel}</strong></div>
+                        </div>
+                        <span class="pill ${studentsList.length >= MAX_PER_SUBJECT ? "full" : ""}">${studentsList.length} / ${MAX_PER_SUBJECT} متفوقين</span>
+                    </div>
+                    ${listHtml}
+                `;
+
+                subjectsFullList.appendChild(card);
+            });
+        }
+
+        function getClassTopFive(className) {
+            const combined = [];
+            const classSubjects = getSubjectsForClass(className);
+            classSubjects.forEach((subject) => {
+                const subjectData = getSubjectData(className, subject);
+                const subjStudents = getTopFiveList(subjectData.students);
+                subjStudents.forEach((st) => {
+                    combined.push({
+                        name: st.name,
+                        subject,
+                        teacher: subjectData.teacher || "غير محدد"
+                    });
+                });
+            });
+            return getTopFiveList(combined);
+        }
+
+        function renderClassTopFiveSummary() {
+            classTopFiveSummary.innerHTML = "";
+
+            classesList.forEach((className) => {
+                const topFive = getClassTopFive(className);
+                const box = document.createElement("div");
+                box.className = "full-subject-card";
+
+                let contentHtml = "";
+                if (topFive.length === 0) {
+                    contentHtml = '<p class="empty-text">لا توجد بيانات متفوقين مسجلة لهذا الصف حتى الآن.</p>';
+                } else {
+                    const items = topFive
+                        .map((st, idx) => {
+                            return `
+                                <li>
+                                    <div>
+                                        <strong>#${idx + 1} - ${escapeHtml(st.name)}</strong>
+                                        <span class="student-sub"> (${escapeHtml(st.subject)} | المعلم: ${escapeHtml(st.teacher)})</span>
+                                    </div>
+                                </li>
+                            `;
+                        })
+                        .join("");
+                    contentHtml = `<ol class="student-ol">${items}</ol>`;
+                }
+
+                box.innerHTML = `
+                    <div class="subj-head">
+                        <h3>${escapeHtml(className)}</h3>
+                        <span class="pill ${topFive.length >= MAX_PER_SUBJECT ? "full" : ""}">${topFive.length} / ${MAX_PER_SUBJECT} من الصف</span>
+                    </div>
+                    ${contentHtml}
+                `;
+
+                classTopFiveSummary.appendChild(box);
+            });
+        }
+
+        function renderAll() {
+            renderFullSubjects();
+            renderClassTopFiveSummary();
+        }
+
+        viewClassSelect.addEventListener("change", () => {
+            populateFilterSubjects(viewClassSelect.value, filterSubject.value);
+            renderFullSubjects();
+        });
+
+        filterSubject.addEventListener("change", renderFullSubjects);
+
+        resetClassBtn.addEventListener("click", () => {
+            const enteredCode = prompt("أدخل الرقم السري لمسح البيانات:");
+            if (enteredCode === null) return;
+            if (enteredCode.trim() !== CLEAR_SECRET_CODE) {
+                setStatus("الرقم السري غير صحيح، لم يتم مسح البيانات.", "error");
+                return;
+            }
+
+            const activeClass = viewClassSelect.value;
+            if (confirm(`هل أنت متأكد من مسح جميع بيانات ${activeClass}؟`)) {
+                delete records[activeClass];
+                saveRecords();
+                renderAll();
+                setStatus(`تم مسح بيانات ${activeClass} بنجاح.`, "success");
+            }
+        });
+
+        populateEntrySubjects(classSelect.value);
+        populateFilterSubjects(viewClassSelect.value);
+        renderAll();
+    </script>
+</body>
+</html>
